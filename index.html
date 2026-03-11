@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Persona Chat</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="config-panel" id="configPanel">
+        <div class="panel-header">
+          <h1>Persona Chat</h1>
+          <p>Set a personality and start chatting.</p>
+        </div>
+
+        <div class="field-group">
+          <label for="personaPreset">Preset Personality</label>
+          <select id="personaPreset">
+            <option value="friendly">Friendly Assistant</option>
+            <option value="coach">Motivational Coach</option>
+            <option value="comedian">Playful Comedian</option>
+            <option value="socratic">Socratic Tutor</option>
+            <option value="custom">Custom</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="personaPrompt">Character / Personality Prompt</label>
+          <textarea
+            id="personaPrompt"
+            rows="6"
+            placeholder="Example: You are a witty travel expert that gives concise recommendations and asks one follow-up question."
+          ></textarea>
+        </div>
+
+        <details class="advanced-settings">
+          <summary>AI Settings</summary>
+          <div class="field-group">
+            <label for="apiKey">OpenAI API Key</label>
+            <input id="apiKey" type="password" placeholder="sk-..." />
+          </div>
+          <div class="field-group">
+            <label for="model">Model</label>
+            <input id="model" type="text" value="gpt-4o-mini" />
+          </div>
+          <p class="help-text">
+            If you leave the API key empty, the app uses a local demo response engine.
+          </p>
+        </details>
+
+        <button class="mobile-toggle" id="mobileToggle" aria-expanded="false">
+          Open chat
+        </button>
+      </aside>
+
+      <main class="chat-area">
+        <header class="chat-header">
+          <button class="icon-btn" id="openConfigBtn" aria-label="Open settings">
+            ☰
+          </button>
+          <div>
+            <h2 id="activePersonaName">Friendly Assistant</h2>
+            <p id="statusText">Ready to chat</p>
+          </div>
+        </header>
+
+        <section class="messages" id="messages" aria-live="polite"></section>
+
+        <form class="composer" id="composer">
+          <textarea
+            id="messageInput"
+            rows="1"
+            placeholder="Type your message..."
+            required
+          ></textarea>
+          <button type="submit" id="sendBtn">Send</button>
+        </form>
+      </main>
+    </div>
+
+    <template id="messageTemplate">
+      <article class="message-row">
+        <div class="bubble"></div>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
